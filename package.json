@@ -9,7 +9,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+ssh://git@github.com/scalekit-inc/scalekit-express-example.git"
+    "url": "git+ssh://git@github.com/scalekit-developers/scalekit-express-example.git"
   },
   "keywords": [
     "sso"
@@ -17,9 +17,9 @@
   "author": "Team Scalekit",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/scalekit-inc/scalekit-express-example/issues"
+    "url": "https://github.com/scalekit-developers/scalekit-express-example/issues"
   },
-  "homepage": "https://github.com/scalekit-inc/scalekit-express-example#readme",
+  "homepage": "https://github.com/scalekit-developers/scalekit-express-example#readme",
   "dependencies": {
     "@scalekit-sdk/node": "^1.0.6",
     "body-parser": "^1.20.3",
