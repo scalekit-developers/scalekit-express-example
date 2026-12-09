@@ -17,41 +17,44 @@
 </div>
 <hr />
 
-## Pre-requisites
+## Run it with your agent
 
-1. [Sign up](https://scalekit.com) for a Scalekit account.
-2. Get your `env_url`, `client_id` and `client_secret` from the Scalekit dashboard.
-
-## How to Run
-
-```sh
-# Clone the repository
+```bash
 git clone --recurse-submodules https://github.com/scalekit-developers/scalekit-express-example.git
 cd scalekit-express-example
 ```
 
-```sh
-# Install scalekit-express-example dependencies
-npm install
+Start your coding agent (Claude Code, Codex, Cursor…) in that folder and paste:
+
+```text
+Run this example. Install Scalekit's setup skill with
+`npx skills add scalekit-inc/authstack --skill setup-saaskit`,
+then follow "How to run this example" in this folder's AGENTS.md.
 ```
 
-```sh
+Your agent asks you to paste your Scalekit API credentials into `.env` yourself, so they never pass through the chat.
 
-# Update .env file with env_url, client_id and client_secret fetched from the Scalekit dashboard as below
-SCALEKIT_ENVIRONMENT_URL = env_url
-SCALEKIT_CLIENT_ID = client_id
-SCALEKIT_CLIENT_SECRET = client_secret
-```
+**Expected result:** `POST /auth/login` returns a URL on your environment's `/oauth/authorize`. Open http://localhost:8080, sign in with any `@example.com` address, and complete Scalekit's SSO simulator. The app then shows the signed-in profile at `/profile`.
 
-```sh
-# Run the server:
-npm start
-```
+Your agent reads [`AGENTS.md`](AGENTS.md) for the connections, env vars, expected output, safe-first-run rules and gotchas.
 
-```sh
-Open http://localhost:8080 with your preferred browser
+## Prerequisites
 
-```
+- Node.js 18+ and a [Scalekit](https://scalekit.com) account
+- Git, so the clone can bring in the `web` submodule (`shared-ui-for-examples`)
+
+## Run it yourself
+
+1. In the Scalekit dashboard, open **Developers → Settings → API Credentials** and copy the environment URL, client ID and client secret. Under **Authentication → Redirect URLs**, add `http://localhost:8080/auth/callback`.
+2. `cp .env.example .env` and paste the three Scalekit values. `AUTH_REDIRECT_URI`, `HOST` and `PORT` are already set. Each variable has a one-line comment.
+3. Install and run:
+
+   ```bash
+   npm install
+   npm start
+   ```
+
+4. Open http://localhost:8080. The page is the submodule's committed `web/build`.
 
 ## API Reference
 
